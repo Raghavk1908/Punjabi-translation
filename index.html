@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ਪੰਜਾਬੀ ਦਾ ਸਫ਼ਰ • Punjabi Da Safar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="rainLayer" class="rain-layer"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>ਪੰਜਾਬੀ ਦਾ ਸਫ਼ਰ</h1>
+        <p>4-Level Interactive Punjabi &amp; Hinglish Challenge</p>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-sm" id="audioVaultBtn">🎵 Songs / Bhajan</button>
+        <button type="button" class="btn btn-sm" id="memoryBookBtn">📖 Memory Book</button>
+        <button type="button" class="btn btn-sm btn-emerald" id="skipToBreakBtn">💭 Mind-Divert</button>
+      </div>
+    </header>
+
+    <section class="card hud-card">
+      <div class="hud-row">
+        <div class="level-buttons" id="levelButtons">
+          <button type="button" class="btn btn-sm level-btn active" data-level="1">Level 1</button>
+          <button type="button" class="btn btn-sm level-btn" data-level="2">Level 2</button>
+          <button type="button" class="btn btn-sm level-btn" data-level="3">Level 3</button>
+          <button type="button" class="btn btn-sm level-btn" data-level="4">Level 4</button>
+        </div>
+
+        <div class="pills">
+          <span class="pill" id="qProgressPill">Question 1 / 30</span>
+          <span class="pill" id="scorePill">Score: 0</span>
+          <span class="pill" id="livesPill">Lives: ❤️❤️</span>
+          <span class="pill" id="backupPill">Backup: 10</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="hud-row hud-subrow">
+        <small id="poolInfo" class="muted">Target: 30 | Backup Left: 10</small>
+        <button type="button" class="btn btn-sm btn-ghost" id="restartLevelBtn">↻ Restart Level</button>
+      </div>
+    </section>
+
+    <main class="card game-card" id="gameCard">
+      <div class="q-tag" id="questionTag">LEVEL 1 • ENG → PUNJABI SENTENCE</div>
+      <h2 class="q-text" id="questionText">Loading question...</h2>
+
+      <div class="hint-box hidden" id="questionHint"></div>
+
+      <div id="lifelinesBar" class="lifelines-bar"></div>
+
+      <div id="modeChoiceRow" class="mode-choice-row hidden">
+        <button type="button" class="btn btn-sm btn-gold" id="useMcqBtn">Show MCQ</button>
+        <button type="button" class="btn btn-sm" id="useTypeBtn">Type / Hinglish Input</button>
+      </div>
+
+      <div id="mcqContainer" class="mcq-grid hidden"></div>
+
+      <form id="answerForm" class="answer-form">
+        <input
+          type="text"
+          id="answerInput"
+          class="input"
+          placeholder="Gurmukhi, Hinglish, ya English mein jawab likho..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-gold" id="submitAnswerBtn">Submit</button>
+      </form>
+
+      <div id="feedbackBox" class="feedback-box hidden"></div>
+
+      <div class="next-row">
+        <button type="button" class="btn btn-emerald hidden" id="nextQuestionBtn">Next Question →</button>
+      </div>
+    </main>
+
+    <section class="card summary-card hidden" id="summaryCard">
+      <h2 id="summaryTitle">Level Complete!</h2>
+      <p id="summaryMessage" class="muted">Great job!</p>
+      <p id="summaryExtras" class="summary-extras"></p>
+      <div class="modal-actions center-actions">
+        <button type="button" class="btn btn-emerald" id="proceedNextBtn">Next Level →</button>
+        <button type="button" class="btn" id="retryCurrentBtn">Retry Level</button>
+      </div>
+    </section>
+
+    <section class="card finale-card hidden" id="finaleCard">
+      <h2>🎊 Grand Finale Celebration! 🎊</h2>
+      <p id="finaleText" class="muted">Zabardast! Tumne poora 'ਪੰਜਾਬੀ ਦਾ ਸਫ਼ਰ' complete kar liya!</p>
+
+      <div class="treat-grid">
+        <div class="treat-pill">☕ Hot Coffee</div>
+        <div class="treat-pill">🍫 Chocolates</div>
+        <div class="treat-pill">🥟 Momos</div>
+        <div class="treat-pill">🌰 Dry Fruits &amp; Badam</div>
+        <div class="treat-pill">🎶 Wavy Vibes</div>
+      </div>
+
+      <div class="cake-stage">
+        <div class="cake-visual" id="cakeVisual">🎂</div>
+        <div class="cake-status" id="cakeStatus">Step 1: Knife le aao vanilla cake cut karne ke liye.</div>
+        <div class="cake-controls center-actions">
+          <button type="button" class="btn btn-sm btn-gold" id="bringKnifeBtn">1. Bring Knife</button>
+          <button type="button" class="btn btn-sm btn-emerald" id="cutCakeBtn" disabled>2. Cut Vanilla Cake</button>
+          <button type="button" class="btn btn-sm btn-crimson" id="feedCreamBtn" disabled>3. Bite &amp; Cream</button>
+        </div>
+      </div>
+
+      <div class="modal-actions center-actions">
+        <button type="button" class="btn btn-gold" id="moreFireworksBtn">🎆 More Fireworks</button>
+        <button type="button" class="btn" id="replayAllBtn">Play Again from Level 1</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Opening Modal -->
+  <div class="modal-backdrop" id="openingModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🌟 ਪੰਜਾਬੀ ਦਾ ਸਫ਼ਰ</h3>
+      </div>
+      <div class="modal-body">
+        4 levels, 30 target + 10 backup unique questions per level, smart Hinglish + AI grading, lifelines, Songs/Bhajan vault, Memory Book, aur Grand Finale vanilla cake celebration.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-gold" id="startChallengeBtn">Start Challenge →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Popup Modal -->
+  <div class="modal-backdrop hidden" id="popupModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="popupTitle">Notice</h3>
+        <button type="button" class="btn btn-sm" id="closePopupBtn">✕</button>
+      </div>
+      <div class="modal-body" id="popupBody"></div>
+      <div class="modal-extra hidden" id="popupExtra"></div>
+      <div class="modal-actions" id="popupActions"></div>
+    </div>
+  </div>
+
+  <!-- Audio Vault Modal -->
+  <div class="modal-backdrop hidden" id="audioModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🎵 Songs &amp; Bhajan Vault</h3>
+        <button type="button" class="btn btn-sm" id="closeAudioBtn">✕</button>
+      </div>
+      <div class="modal-actions audio-tabs">
+        <button type="button" class="btn btn-sm tab-btn active" id="tabSongsBtn">Songs</button>
+        <button type="button" class="btn btn-sm tab-btn" id="tabBhajansBtn">Bhajans</button>
+        <button type="button" class="btn btn-sm btn-gold" id="togglePlayPauseBtn">Play / Pause</button>
+      </div>
+      <input type="text" id="audioSearchInput" class="input full-input" placeholder="Search song or bhajan..." />
+      <div id="nowPlayingLabel" class="now-playing">No track playing</div>
+      <audio id="audioPlayer" controls class="audio-player"></audio>
+      <div id="audioList" class="audio-list"></div>
+    </div>
+  </div>
+
+  <!-- Memory Book Modal -->
+  <div class="modal-backdrop hidden" id="memoryModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📖 Memory Book</h3>
+        <button type="button" class="btn btn-sm" id="closeMemoryBtn">✕</button>
+      </div>
+      <div class="modal-actions memory-actions">
+        <button type="button" class="btn btn-sm btn-gold" id="copyMemoryBtn">Copy All</button>
+        <button type="button" class="btn btn-sm btn-crimson" id="clearMemoryBtn">Clear</button>
+      </div>
+      <div id="memoryList" class="memory-list"></div>
+    </div>
+  </div>
+
+  <!-- Mind-Divert Modal -->
+  <div class="modal-backdrop hidden" id="mindDivertModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>💭 Mind-Divert Break</h3>
+        <button type="button" class="btn btn-sm" id="closeMindDivertBtn">✕</button>
+      </div>
+      <div class="modal-body" id="mindDivertQuestion"></div>
+      <form id="mindDivertForm">
+        <input type="text" id="mindDivertInput" class="input full-input" placeholder="Apna dil ka jawab likho..." />
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-sm btn-emerald">Save &amp; Send</button>
+          <button type="button" class="btn btn-sm" id="shuffleDivertBtn">Shuffle Question</button>
+        </div>
+      </form>
+      <div id="mindDivertStatus" class="divert-status"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
